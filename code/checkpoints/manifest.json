@@ -1,0 +1,22 @@
+{
+  "base_ACT_10k.pt": {
+    "sha256": "642094de7ad1a607b0bb80e2ec65c227fa63c13b216feb460ca6c9f2cd435f31",
+    "bytes": 29826061,
+    "source_training_sha256": "128813595051d42f260de1378cd55891c45956af251197fffefeb21960739e36"
+  },
+  "head_seed11_round2000.pt": {
+    "sha256": "5fbde03e0564d12a453b3ddfd50522e615c5686e945dfa51a43b913839b0a10c",
+    "bytes": 1397620,
+    "source_training_sha256": "ea707f9a75ca50936d37fb2d20df009c2a32f2f96650a9c5b94a755b46fd0a0f"
+  },
+  "head_seed23_round2000.pt": {
+    "sha256": "4c0f8dd9fae00636e51a6d9cc7bc7849a0def19feeca00399a06b5a38f336477",
+    "bytes": 1397620,
+    "source_training_sha256": "412c6fabab30ef7e2863b3c3d0d0c87ff5f9b212247619dcf0ae80a86708fc6d"
+  },
+  "head_seed37_round2000.pt": {
+    "sha256": "e546ab2a301300882fcdfe4232a45dc235868194d8aaa57a3282ec9bf7bd5ef2",
+    "bytes": 1397620,
+    "source_training_sha256": "eb5d0472bcb3b53639dcb43431343c0250fcf759fc7e37c6739b3e77990e1dd7"
+  }
+}

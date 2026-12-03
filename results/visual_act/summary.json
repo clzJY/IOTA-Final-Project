@@ -1,0 +1,165 @@
+{
+  "status": "DEVELOPMENT_ONLY_COMPLETE",
+  "main_state_ACT_results_unchanged": true,
+  "base_ACT_training_updates": 10000,
+  "base_ACT_frozen": true,
+  "estimator_frozen": true,
+  "estimator": "ResNet18 + spatial soft-argmax + MLP; two frames x top/angle RGB",
+  "observations": "measured robot48 plus estimated object26 for BOTH generator and horizon actor/critic; no object truth in policy pipe",
+  "development_conditions": [
+    500000,
+    500099
+  ],
+  "training_rounds": [
+    200,
+    2000
+  ],
+  "training_episodes_per_round": 64,
+  "source_operation": "iota_rl_progress_20261130-102330",
+  "methods": {
+    "11": {
+      "1": {
+        "success": 0,
+        "completed": 100
+      },
+      "4": {
+        "success": 17,
+        "completed": 100
+      },
+      "8": {
+        "success": 38,
+        "completed": 100
+      },
+      "16": {
+        "success": 47,
+        "completed": 100
+      },
+      "25": {
+        "success": 33,
+        "completed": 100
+      },
+      "32": {
+        "success": 44,
+        "completed": 100
+      },
+      "uniform": {
+        "success": 49,
+        "completed": 100
+      },
+      "ppo": {
+        "success": 63,
+        "completed": 100
+      }
+    },
+    "23": {
+      "1": {
+        "success": 0,
+        "completed": 100
+      },
+      "4": {
+        "success": 19,
+        "completed": 100
+      },
+      "8": {
+        "success": 29,
+        "completed": 100
+      },
+      "16": {
+        "success": 45,
+        "completed": 100
+      },
+      "25": {
+        "success": 31,
+        "completed": 100
+      },
+      "32": {
+        "success": 44,
+        "completed": 100
+      },
+      "uniform": {
+        "success": 44,
+        "completed": 100
+      },
+      "ppo": {
+        "success": 72,
+        "completed": 100
+      }
+    },
+    "37": {
+      "1": {
+        "success": 0,
+        "completed": 100
+      },
+      "4": {
+        "success": 18,
+        "completed": 100
+      },
+      "8": {
+        "success": 31,
+        "completed": 100
+      },
+      "16": {
+        "success": 49,
+        "completed": 100
+      },
+      "25": {
+        "success": 34,
+        "completed": 100
+      },
+      "32": {
+        "success": 43,
+        "completed": 100
+      },
+      "uniform": {
+        "success": 40,
+        "completed": 100
+      },
+      "ppo": {
+        "success": 57,
+        "completed": 100
+      }
+    }
+  },
+  "condition_paired_mean": {
+    "16": {
+      "mean_success_delta": 0.17,
+      "condition_bootstrap95": [
+        0.07666666666666665,
+        0.26333333333333336
+      ],
+      "training_seed_uncertainty": "NOT ESTIMATED"
+    },
+    "32": {
+      "mean_success_delta": 0.2033333333333333,
+      "condition_bootstrap95": [
+        0.09999999999999998,
+        0.30666666666666664
+      ],
+      "training_seed_uncertainty": "NOT ESTIMATED"
+    },
+    "uniform": {
+      "mean_success_delta": 0.19666666666666666,
+      "condition_bootstrap95": [
+        0.10666666666666667,
+        0.2866666666666667
+      ],
+      "training_seed_uncertainty": "NOT ESTIMATED"
+    }
+  },
+  "limits": "3 PPO seeds share1 ACT and1 estimator and100 conditions; not300 independent tests; all development; image-VLA not established",
+  "heads": {
+    "11": {
+      "sha256": "ff123e5f12594f427bcfcceafb9d18c1624a6d58fcc1b0951160145dead9410a",
+      "iteration": 1999
+    },
+    "23": {
+      "sha256": "67592d95f84ea67822ed67ad721623058b3dc34610ab86718d336d3bb67dfea3",
+      "iteration": 1999
+    },
+    "37": {
+      "sha256": "f478de465836f03203ff2e9fc976e0a1d2e23bb0efc9a351c6484b7cf5d517e1",
+      "iteration": 1999
+    }
+  },
+  "reproduction_scope": "This update adds visual results, method source references and manuscript text; camera estimator and visual head inference weights are not bundled. Existing runnable package remains oracle-state ACT."
+}

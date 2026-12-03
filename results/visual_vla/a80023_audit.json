@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "round": 2000,
+  "conditions": 100,
+  "successes": {
+    "25": 23,
+    "50": 57,
+    "uniform": 31,
+    "ppo": 67
+  },
+  "comparisons": {
+    "25": {
+      "conditions": 100,
+      "a_successes": 67,
+      "b_successes": 23,
+      "a_only_success": 48,
+      "b_only_success": 4,
+      "both_success": 19,
+      "both_fail": 29,
+      "success_delta": 0.44,
+      "paired_bootstrap95": [
+        0.33,
+        0.55
+      ],
+      "mcnemar_exact_two_sided": 1.3065282189472782e-10,
+      "a_wilson95": [
+        0.5730534379509052,
+        0.7543687726587197
+      ],
+      "b_wilson95": [
+        0.15843265880303448,
+        0.3215438302287378
+      ]
+    },
+    "50": {
+      "conditions": 100,
+      "a_successes": 67,
+      "b_successes": 57,
+      "a_only_success": 24,
+      "b_only_success": 14,
+      "both_success": 43,
+      "both_fail": 19,
+      "success_delta": 0.1,
+      "paired_bootstrap95": [
+        -0.02,
+        0.22
+      ],
+      "mcnemar_exact_two_sided": 0.14330665429588407,
+      "a_wilson95": [
+        0.5730534379509052,
+        0.7543687726587197
+      ],
+      "b_wilson95": [
+        0.47215389549212305,
+        0.6626670147588988
+      ]
+    },
+    "uniform": {
+      "conditions": 100,
+      "a_successes": 67,
+      "b_successes": 31,
+      "a_only_success": 44,
+      "b_only_success": 8,
+      "both_success": 23,
+      "both_fail": 25,
+      "success_delta": 0.36,
+      "paired_bootstrap95": [
+        0.24,
+        0.48
+      ],
+      "mcnemar_exact_two_sided": 4.0393217393130953e-07,
+      "a_wilson95": [
+        0.5730534379509052,
+        0.7543687726587197
+      ],
+      "b_wilson95": [
+        0.22779697212376038,
+        0.40626055719489407
+      ]
+    }
+  },
+  "note": "shared100 development conditions; exploratory uncorrected comparisons, not final test",
+  "lineage": {
+    "version": 23,
+    "base_sha256": "55e804536949d2cc3b9cdcc6d4056f247f18905e38b95d42ea0d671cf2764c46",
+    "base_step": 20000,
+    "seed": 23,
+    "algorithm": "online categorical SMDP-PPO",
+    "horizon": 50,
+    "gamma": 0.9947,
+    "lam": 0.99,
+    "epochs": 5,
+    "clip": 0.05,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.001,
+    "episodes_per_iteration": 64,
+    "iterations": 2000,
+    "actor": "measured robot48 + RGB-estimated object26 + normalized predicted50x14",
+    "critic": "measured robot48 + RGB-estimated object26",
+    "generator": "frozen RGB+robot14 pi05; never receives oracle object state",
+    "sparse_binary_only": true,
+    "dataset_sha256": "da89626caa616c28aa412cc822fa5c9efe234ad1773d0f6880f4f5db3131f854",
+    "final200": false,
+    "estimator_sha256": "47c0c79f0cb1eb15985e2237f5bae7086198e234148e9dc3b82a0e31695bb5f7",
+    "observation": "causal two-frame top/angle; no object truth across simulator pipe",
+    "condition_stream": "seed11 matched oracle; seed23/37 disjoint5200000/5400000"
+  },
+  "head_sha256": "91684815e7f99d1acf11fe7b94ab51c161875abb83357892143b16962997b1b5",
+  "methods_auxiliary": {
+    "25": {
+      "completed": 100,
+      "success": 23
+    },
+    "50": {
+      "completed": 100,
+      "success": 57
+    },
+    "uniform": {
+      "completed": 100,
+      "success": 31
+    },
+    "ppo": {
+      "completed": 100,
+      "success": 67
+    }
+  }
+}

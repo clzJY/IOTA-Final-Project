@@ -1,0 +1,83 @@
+{
+  "status": "PASS",
+  "round": 2000,
+  "conditions": 100,
+  "successes": {
+    "25": 25,
+    "50": 34,
+    "uniform": 29,
+    "ppo": 33
+  },
+  "comparisons": {
+    "25": {
+      "conditions": 100,
+      "a_successes": 33,
+      "b_successes": 25,
+      "a_only_success": 21,
+      "b_only_success": 13,
+      "both_success": 12,
+      "both_fail": 54,
+      "success_delta": 0.08,
+      "paired_bootstrap95": [
+        -0.04,
+        0.19
+      ],
+      "mcnemar_exact_two_sided": 0.22948101302608848,
+      "a_wilson95": [
+        0.24563122734128034,
+        0.4269465620490947
+      ],
+      "b_wilson95": [
+        0.17545211362287672,
+        0.34304463548061603
+      ]
+    },
+    "50": {
+      "conditions": 100,
+      "a_successes": 33,
+      "b_successes": 34,
+      "a_only_success": 10,
+      "b_only_success": 11,
+      "both_success": 23,
+      "both_fail": 56,
+      "success_delta": -0.01,
+      "paired_bootstrap95": [
+        -0.1,
+        0.08
+      ],
+      "mcnemar_exact_two_sided": 1.0,
+      "a_wilson95": [
+        0.24563122734128034,
+        0.4269465620490947
+      ],
+      "b_wilson95": [
+        0.25461520797348164,
+        0.43722271145275377
+      ]
+    },
+    "uniform": {
+      "conditions": 100,
+      "a_successes": 33,
+      "b_successes": 29,
+      "a_only_success": 15,
+      "b_only_success": 11,
+      "both_success": 18,
+      "both_fail": 56,
+      "success_delta": 0.04,
+      "paired_bootstrap95": [
+        -0.06,
+        0.14
+      ],
+      "mcnemar_exact_two_sided": 0.557197093963623,
+      "a_wilson95": [
+        0.24563122734128034,
+        0.4269465620490947
+      ],
+      "b_wilson95": [
+        0.2101483574912227,
+        0.3853889117557111
+      ]
+    }
+  },
+  "note": "shared100 development conditions; exploratory uncorrected comparisons, not final test"
+}

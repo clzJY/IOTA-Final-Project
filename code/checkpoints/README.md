@@ -1,0 +1,1 @@
+Weights are intentionally excluded from Git. Request the matching checkpoint bundle from Chenglong Zhang (GitHub @clzJY). State-ACT expected filenames and SHA-256 hashes are in manifest.json. Visual/VLA requests should include the study and RL seed; see docs/checkpoints.md.

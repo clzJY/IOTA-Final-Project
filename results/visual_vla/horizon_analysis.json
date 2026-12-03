@@ -1,0 +1,45 @@
+{
+  "metrics": {
+    "11": {
+      "mean_h": 12.819027921406411,
+      "fraction_h1or2": 0.0031023784901758012,
+      "decisions": 2901,
+      "mean_calls_per_episode": 29.01
+    },
+    "23": {
+      "mean_h": 12.174665360757427,
+      "fraction_h1or2": 0.002938295788442703,
+      "decisions": 3063,
+      "mean_calls_per_episode": 30.63
+    },
+    "37": {
+      "mean_h": 18.18822393822394,
+      "fraction_h1or2": 0.036196911196911194,
+      "decisions": 2072,
+      "mean_calls_per_episode": 20.72
+    }
+  },
+  "illustration": {
+    "head_iteration": 1989,
+    "head_sha256": "a88e6cd412d81f57d1ed368dcdac415cce72a9196c1452cd0c9cd76ffd3d8edc",
+    "rollout_index": 1990,
+    "rollout_sha256": "2e4093e607959cd15d9da666ba276f9339096fa391229f8b7474bb850f56f257",
+    "condition": 4214613,
+    "selection": "first successful episode in stored rollout1990; training illustration only",
+    "log_probability_max_abs_difference": 3.814697265625e-06,
+    "probability_source": "recomputed from matching pre-rollout head and recorded state/predicted chunks; CPU float32",
+    "illustration_success": true,
+    "demonstration_images": {
+      "episode": 100000,
+      "split": "train",
+      "controls": [
+        0,
+        120,
+        240,
+        360
+      ],
+      "sha256": "5cad8dda150c7cd4f853775bde890e25095618925b225ae303c8f93e00fbf5cc",
+      "pairing": "RGB before action; not the RL heatmap episode"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "at": 1796183428.78058,
+  "streams": {
+    "local23": {
+      "successes": {
+        "25": 29,
+        "50": 49,
+        "uniform": 30,
+        "ppo": 65
+      },
+      "head_sha256": "333b3705227ed404e9c507e25418f827528824351f8704ed3506fa59c6c60755"
+    },
+    "a80011": {
+      "successes": {
+        "25": 25,
+        "50": 51,
+        "uniform": 30,
+        "ppo": 67
+      },
+      "head_sha256": "da3a6c921d41ba9d76609cd3792dccdc20cbc64dd87517075155dba814841919"
+    },
+    "a80023": {
+      "successes": {
+        "25": 23,
+        "50": 57,
+        "uniform": 31,
+        "ppo": 67
+      },
+      "head_sha256": "91684815e7f99d1acf11fe7b94ab51c161875abb83357892143b16962997b1b5"
+    },
+    "a80037": {
+      "successes": {
+        "25": 23,
+        "50": 55,
+        "uniform": 28,
+        "ppo": 65
+      },
+      "head_sha256": "1a76eb26a3294154cf82b44ea351b12789254167c72cd6145c11c80dbf542836"
+    }
+  },
+  "a800_mean_percent": {
+    "25": 23.666666666666668,
+    "50": 54.333333333333336,
+    "uniform": 29.666666666666668,
+    "ppo": 66.33333333333333
+  },
+  "ppo_sample_sd_percentage_points": 1.1547005383792515,
+  "ppo_minus50_percentage_points": 11.999999999999993,
+  "final200": "LOCKED",
+  "rows_verified": 1600,
+  "note": "100 shared development conditions for3 A800 seeds, not300 independent conditions; local hardware check excluded from training seed mean"
+}

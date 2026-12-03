@@ -1,0 +1,191 @@
+{
+  "version": "A-state-ACT-insertion-v16",
+  "status": "STAGE1_COMPLETE_NO_STABLE_DEVELOPMENT_GAIN",
+  "authorized_at": "2026-11-28T17:35:07.631867+08:00",
+  "operation": "/path/to/projects/storage_management/iota_rl_state_ACT_execution_20261128-172533",
+  "claim": "Independent DEHP-style SMDP-PPO adaptation to state ACT and official ACT MuJoCo bimanual insertion; not same DP/IsaacLab scores",
+  "official_sources": {
+    "paper": "https://arxiv.org/html/2606.11408v2",
+    "DEHP_project": "https://dehp-chunking.github.io/",
+    "DEHP_public_org": "https://github.com/dehp-chunking",
+    "ACT": "https://github.com/tonyzhaozh/act",
+    "ACT_archive_sha256": "957821f8d738fc505adc52192d4f4f5dffe4951c94ea70847d09d9b122c67373",
+    "availability": "Project organization lists only website repository; no official DEHP trainer, custom insertion environments or curated data located in bounded primary-source search; GitHub API rate limited. Generic FurnitureBench code is public, not equivalent to exact curated DEHP artifacts."
+  },
+  "task": "sim_insertion_scripted",
+  "observation": {
+    "generator": "current physics qpos30+qvel28+ctrl16=74, no images",
+    "actor": "same normalized74 plus entire32x14 predicted chunk",
+    "critic": "same74 without chunk",
+    "normalizer": "train demonstrations only, std floor0.01; saved inside model/head",
+    "excluded": [
+      "future demo",
+      "phase labels",
+      "full trajectory time",
+      "image features"
+    ],
+    "scope_exception": "User explicitly authorizes current object truth in NEW state benchmark; does not change old visual VLA protocol"
+  },
+  "base": {
+    "architecture": "state-conditioned ACT CVAE Transformer, new independent implementation; no ResNet/ASRR residuals",
+    "H": 32,
+    "hidden": 256,
+    "posterior_encoder_layers": 2,
+    "memory_encoder_layers": 2,
+    "decoder_layers": 4,
+    "latent": 32,
+    "prior_at_inference": "zero",
+    "KL_weight": 10,
+    "seed": 11,
+    "steps": 10000,
+    "batch": 128,
+    "optimizer": "AdamW lr1e-4 weight_decay1e-4",
+    "normalization": "expert training split only",
+    "temporal_ensemble": false,
+    "shared_frozen_base_all_horizon_methods": true,
+    "checkpoint_sha256": "128813595051d42f260de1378cd55891c45956af251197fffefeb21960739e36",
+    "measured_training_seconds": 284.29295191913843
+  },
+  "data": {
+    "training_seeds": [
+      100000,
+      100999
+    ],
+    "training_attempts": 1000,
+    "training_successes": 969,
+    "validation_seeds": [
+      200000,
+      200099
+    ],
+    "validation_successes": 98,
+    "expert": "official scripted EE trajectory -> joint-control replay -> save current state/action; only native4 successful demonstrations enter BC",
+    "schema": "state[400,74], action[400,14], native stage diagnostics, initial pose, seed",
+    "gate_seeds": [
+      600000,
+      600003
+    ],
+    "BC_capability_screen_seeds": [
+      300000,
+      300023
+    ],
+    "topology_diagnostic_seeds": [
+      310000,
+      310015
+    ],
+    "length_train_seeds": [
+      400000,
+      499999
+    ],
+    "development_seeds": [
+      500000,
+      500099
+    ],
+    "test_locked_seeds": [
+      700000,
+      700199
+    ],
+    "B_data_unchanged": true
+  },
+  "length_RL": {
+    "algorithm": "online on-policy chunk-level SMDP-PPO, categorical h in1..32",
+    "generator_frozen": true,
+    "critic": "state-only201 atoms on[0,1], two-hot return-target crossentropy",
+    "actor": "256/LN/ReLU/256/LN/ReLU/32, exactly uniform output init",
+    "critic_hidden": "256/LN/ReLU/256/LN/ReLU",
+    "gamma_per_actual_control": 0.9947,
+    "lambda_per_actual_control": 0.99,
+    "discount_note": "paper peg-insertion gamma/lambda copied; new simulator dt0.02 and400 budget are adaptation, not identical environment/timebase",
+    "PPO_clip": 0.05,
+    "actor_lr": 0.0001,
+    "critic_lr": 0.001,
+    "epochs": 5,
+    "minibatch": 2048,
+    "reward": "first native reward4=>binary1 then stop; otherwise0; no stage/proxy/call cost",
+    "duration": "discount reward within chunk; TD gamma^actual_k; GAE(gamma*lambda)^actual_k",
+    "task_controls": 400,
+    "critic_warmup_episodes": 128,
+    "must_pass": [
+      "CPU duration/masking/frozen-base tests",
+      "finite ACT optimizer next-update exact restore",
+      "frozen ACT native-success capability >=4/24 on some prespecified fixed h",
+      "real rollout/PPO finite+restore",
+      "critic value variation after warmup; no constant head saturation"
+    ],
+    "gate_fail": "preserve failure, diagnose, do not blindly expand RL",
+    "training_budget": {
+      "iterations": 200,
+      "episodes_per_iteration": 64,
+      "seeds": [
+        11,
+        23,
+        37
+      ]
+    },
+    "finite_real_PPO_gate": "PASS;5actorupdates; next-update restore0; frozen base exact"
+  },
+  "comparison": [
+    "fixed1,4,8,16,25,32",
+    "untrained uniform1..32",
+    "learned SMDP-PPO; paired development100; final200 locked"
+  ],
+  "throughput": {
+    "compute": "existing238 GPU2 finite; CPU simulation pool12 collection; prefer one batched small ACT over multiple simulators",
+    "topology_to_measure": [
+      4,
+      8,
+      16
+    ],
+    "transfer": "server-first direct official ACT archive466491bytes; no Mac; no51.5GiB image copy",
+    "selected_topology": {
+      "policy_copies_per_GPU": 1,
+      "simulators_per_policy": 16,
+      "total_policies": 3,
+      "total_simulators": 48,
+      "GPUs": [
+        2,
+        3,
+        4
+      ],
+      "instance": "238",
+      "measurement_scope": "initial16-complete-condition4/8/16 comparison; not universal optimum; mature campaign ETA measured separately"
+    }
+  },
+  "B": {
+    "status": "USER_SHELVED",
+    "new_segmentation": false,
+    "new_VLA_training": false,
+    "new_dynamic_deployment": false,
+    "completed_assets_preserved": true
+  },
+  "old_A": "Completed negative VLA results preserved; no automatic continuation",
+  "deletion": false,
+  "runtime_release": "state-act-runtime-r73",
+  "baseline_screen24": {
+    "1": 0,
+    "4": 6,
+    "8": 18,
+    "16": 18,
+    "25": 17,
+    "32": 14,
+    "uniform": 15
+  },
+  "completed": {
+    "iterations_per_RL_seed": 200,
+    "episodes_per_RL_seed": 12800,
+    "actor_optimizer_steps_per_RL_seed": 1000,
+    "PPO_development_successes": [
+      62,
+      66,
+      59
+    ],
+    "uniform_development_successes": [
+      58,
+      61,
+      67
+    ],
+    "best_fixed32_development_success": 61,
+    "final200_opened": false,
+    "completed_at_utc": "2026-11-28T10:10:13.455490+00:00",
+    "audit_operation": "iota_rl_ACT_progress_20261128-224759"
+  }
+}

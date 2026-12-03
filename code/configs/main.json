@@ -1,0 +1,49 @@
+{
+  "batch": 128,
+  "base_steps": 10000,
+  "base_seed": 11,
+  "length_seeds": [
+    11,
+    23,
+    37
+  ],
+  "length_iterations": 2000,
+  "episodes_per_iteration": 64,
+  "gamma": 0.9947,
+  "lambda": 0.99,
+  "clip": 0.05,
+  "epochs": 5,
+  "minibatch": 2048,
+  "actor_lr": 0.0001,
+  "critic_lr": 0.001,
+  "H": 32,
+  "actor_input": 522,
+  "critic_input": 74,
+  "train_demonstrations": 969,
+  "validation_demonstrations": 98,
+  "train_attempts": 1000,
+  "validation_attempts": 100,
+  "train_seed_start": 100000,
+  "validation_seed_start": 200000,
+  "development_seed_start": 500000,
+  "development_count": 100,
+  "training_initial_streams": {
+    "11": 400000,
+    "23": 420000,
+    "37": 440000
+  },
+  "training_after_round200": {
+    "11": 1000000,
+    "23": 1200000,
+    "37": 1400000
+  },
+  "milestones": [
+    200,
+    500,
+    1000,
+    2000
+  ],
+  "locked_test_seed_start": 700000,
+  "locked_test_count": 200,
+  "locked_test_opened": false
+}

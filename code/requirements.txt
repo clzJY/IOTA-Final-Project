@@ -1,0 +1,11 @@
+# Measured runtime: Python3.11.13, torch2.7.1+cu126 (CUDA wheel selected separately).
+numpy>=1.24,<3
+torch==2.7.1
+mujoco==2.3.7
+dm-control==1.0.14
+pyquaternion==0.9.9
+h5py>=3.8
+ipython>=8
+matplotlib>=3.7,<4
+torchvision==0.22.1
+Pillow>=10

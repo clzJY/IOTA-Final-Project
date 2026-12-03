@@ -1,0 +1,99 @@
+{
+  "status": "COMPLETE_DEVELOPMENT",
+  "report_review_draft": true,
+  "all_PPO_rounds": 2000,
+  "episodes_per_round": 64,
+  "ACT_oracle": {
+    "PPO_successes": [
+      78,
+      80,
+      74
+    ],
+    "PPO_mean_percent": 77.33333333333333,
+    "fixed_horizon": 32,
+    "fixed_successes": [
+      61,
+      61,
+      61
+    ],
+    "fixed_mean_percent": 61,
+    "RL_seeds": [
+      11,
+      23,
+      37
+    ],
+    "shared_development_conditions": [
+      500000,
+      500099
+    ],
+    "independent_conditions": 100
+  },
+  "ACT_estimated": {
+    "PPO_successes": [
+      63,
+      72,
+      57
+    ],
+    "PPO_mean_percent": 64,
+    "fixed_horizon": 16,
+    "fixed_successes": [
+      47,
+      45,
+      49
+    ],
+    "fixed_mean_percent": 47,
+    "RL_seeds": [
+      11,
+      23,
+      37
+    ],
+    "shared_development_conditions": [
+      500000,
+      500099
+    ],
+    "independent_conditions": 100
+  },
+  "VLA_oracle20k": {
+    "PPO_successes": [
+      71
+    ],
+    "fixed50_successes": [
+      59
+    ],
+    "RL_seeds": [
+      11
+    ],
+    "shared_development_conditions": [
+      3000000,
+      3000099
+    ]
+  },
+  "VLA_estimated20k": {
+    "PPO_successes": [
+      67,
+      67,
+      65
+    ],
+    "PPO_mean_percent": 66.33333333333333,
+    "fixed_horizon": 50,
+    "fixed_successes": [
+      51,
+      57,
+      55
+    ],
+    "fixed_mean_percent": 54.333333333333336,
+    "RL_seeds": [
+      11,
+      23,
+      37
+    ],
+    "shared_development_conditions": [
+      3000000,
+      3000099
+    ],
+    "independent_conditions": 100
+  },
+  "cross_study_ranking_valid": false,
+  "final200_opened": false,
+  "local_RTX_excluded_from_3seed_mean": true
+}
